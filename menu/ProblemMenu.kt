@@ -1,60 +1,28 @@
 package menu
 
-import problems.*
+import io.Console
 
-enum class FillerLines {
-    REVERSE, NORMAL
-}
-
-object ProblemMenu {
-
-    val problems: List<Problem> = 
-    listOf(
-        CapitalizeProblem(),
-        BiasProblem(),
-        CipherProblem(),
-        //PyramidsProblem(),
-        //FormatterProblem()
-        )
+class ProblemMenu(private val problems: List<Problem>, private val console: Console) {
 
     fun displayMenu() {
-        println()
-        println("••••••••••••••••••••••••••••••")
-        println("Kotlin Problems Warm-Up")
-        println("••••••••••••••••••••••••••••••")
-        println("Select a problem to execute:")
-        println("0. Exit")
-        problems.forEach { println("${it.id}. ${it.title}") }
-    }
-    fun filler(direction: FillerLines ) {
-        val lines: List<String> = 
-        listOf(
-            "=====",
-            "=========",
-            "=============",
-            "=================",
-            "=====================",
-            "========================="
-        )
-        val output = when (direction) {
-            FillerLines.REVERSE -> lines.reversed()
-            FillerLines.NORMAL -> lines
-        }
-        output.forEach { println(it) }
+        console.println()
+        console.println("••••••••••••••••••••••••••••••")
+        console.println("Kotlin Problems Warm-Up")
+        console.println("••••••••••••••••••••••••••••••")
+        console.println("Select a problem to execute:")
+        console.println("0. Exit")
+        problems.forEach { console.println("${it.id}. ${it.title}") }
     }
 
     fun executeProblem(id: Int) {
         val problem = problems.find { it.id == id }
         if (problem != null) {
-            println("Executing: ${problem.title}")
-            println(problem.description)
+            console.println("Executing: ${problem.title}")
+            console.println(problem.description)
             problem.execute()
         } else {
-            println("ERROR: Problem with ID $id not found.")
+            console.println("ERROR: Problem with ID $id not found.")
         }
-    }
-    fun divider() {
-        println("--------------------------------------------------")
     }
 
 }

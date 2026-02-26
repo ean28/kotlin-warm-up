@@ -1,9 +1,10 @@
 package problems
 
+import io.Console
 import menu.Problem
-import menu.ProblemMenu.divider as divider
+import menu.divider
 
-class CapitalizeProblem : Problem {
+class CapitalizeProblem(private val console: Console) : Problem {
     override val id: Int
         get() = 1
     override val title: String
@@ -16,19 +17,13 @@ class CapitalizeProblem : Problem {
         """
     override fun execute() {
         header()
-        divider()
-        print("Enter a string to capitalize: ")
-        val input = readLine()!!
-        println(input + " -> " + capitalize(input))
-        divider()
+        divider(console)
+        console.print("Enter a string to capitalize: ")
+        val input = console.readLine()!!
+        console.println(input + " -> " + CapitalizeService.capitalize(input))
+        divider(console)
     }
     
-    private fun capitalize(str: String): String? {
-        val firstAlphChar = str.indexOfFirst { it.isLetter() }
-        if (firstAlphChar == -1) return str
-        return str.replaceRange(firstAlphChar, firstAlphChar + 1, str[firstAlphChar].uppercase())
-    }
-
     private fun header() {
         val samples : List<String> = 
         listOf(
@@ -38,12 +33,12 @@ class CapitalizeProblem : Problem {
             "'cos it's complicated", 
             "Oh nO!"
             )
-        divider()
-        println("Original String       ->        Capitalized String")
-        divider()
+        divider(console)
+        console.println("Original String       ->        Capitalized String")
+        divider(console)
         samples.forEach { 
             val original = it.padEnd(24, ' ').padStart(5, ' ')
-            println("${original} -> ${capitalize(it)}") 
+            console.println("${original} -> ${CapitalizeService.capitalize(it)}") 
         }
     }
 }

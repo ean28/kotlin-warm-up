@@ -1,9 +1,10 @@
 package problems
 
+import io.Console
 import menu.Problem
-import menu.ProblemMenu.divider as divider
+import menu.divider
 
-class BiasProblem : Problem {
+class BiasProblem(private val console: Console) : Problem {
     override val id: Int
         get() = 2
     override val title: String
@@ -17,11 +18,11 @@ class BiasProblem : Problem {
         
     override fun execute() {
         header()
-        divider()
-        print("Enter a sequence of whole numbers (end with $): ")
-        val input = readLine()!!
-        println(input + " -> " + numbersMaleAndFemale(input))
-        divider()
+        divider(console)
+        console.print("Enter a sequence of whole numbers (end with $): ")
+        val input = console.readLine()!!
+        console.println(input + " -> " + BiasService.numbersMaleAndFemale(input))
+        divider(console)
     }
 
     private fun header() {
@@ -32,23 +33,12 @@ class BiasProblem : Problem {
             "12 11 10 18 19 17 21 24 13 $", 
             "0 8 16 24 32 2 34 29 1 $ 23 54"
             )
-        divider()
-        println("Original List         ->        Sort of a Bias")
-        divider()
+        divider(console)
+        console.println("Original List         ->        Sort of a Bias")
+        divider(console)
         samples.forEach { 
             val original = it.padEnd(29, ' ').padStart(5, ' ')
-            println("${original} -> ${numbersMaleAndFemale(it)}")
-        }
-    }
-
-    private fun numbersMaleAndFemale(str: String): String {
-        val (even, odd) = str.split(" ")
-            .takeWhile { it != "$" }
-            .mapNotNull(String::toIntOrNull)
-            .partition { it % 2 == 0 }
-
-        return buildString {
-            append("${even.joinToString(", ")} ${odd.joinToString(", ")}")
+            console.println("${original} -> ${BiasService.numbersMaleAndFemale(it)}")
         }
     }
 }
