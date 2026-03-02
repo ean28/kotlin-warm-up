@@ -4,7 +4,9 @@ import io.Console
 import menu.Problem
 import menu.divider
 
+// since we injected console in main, we can use it here without worrying about how to get it
 class BiasProblem(private val console: Console) : Problem {
+    // console is a property of the class, so we can use it in all methods without passing it as a parameter
     override val id: Int
         get() = 2
     override val title: String
