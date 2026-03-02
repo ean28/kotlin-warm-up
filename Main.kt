@@ -15,10 +15,11 @@ fun menu() {
     val console: Console = StdConsole()
     val registry = ProblemRegistry()
 
-    // register problems with the console dependency
+    //inject dependency of console at once (DI) and register problems 
     registry.register(CapitalizeProblem(console))
     registry.register(BiasProblem(console))
     registry.register(CipherProblem(console))
+    registry.register(PyramidsProblem(console))
 
     val problems = registry.all()
     val problemMenu = ProblemMenu(problems, console)
